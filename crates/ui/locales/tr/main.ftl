@@ -6346,6 +6346,7 @@ keybinds-action-code-block = Kod bloğu
 keybinds-action-push-to-mute = Susturmak için bas
 keybinds-action-toggle-mute = Mikrofonu sustur veya aç
 keybinds-action-toggle-deafen = Sesi ve mikrofonu sustur veya aç
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Tanılama bilgilerini kopyala
 keybinds-section-navigation-description = Fareyi kullanmadan Serein içinde gezinin.
 keybinds-section-chat = Sohbet

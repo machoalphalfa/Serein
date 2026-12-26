@@ -7246,7 +7246,11 @@ impl eframe::App for Desktop {
 			| self
 				.messaging
 				.voice_toggle_pressed(ctx, |action, chord| self.hotkeys.is_global(action, chord));
-		self.toggle_voice(voice_toggles);
+		self.toggle_voice(voice_toggles & 3);
+		if voice_toggles & 4 != 0 && !self.fixture_only {
+			let window = platform::window::foreground_window();
+			self.messaging.toggle_game_share(&self.state, window);
+		}
 		if self.updater.sync(
 			ctx,
 			&self.runtime,

@@ -66,6 +66,10 @@ impl NativeInput {
 				state.pending_toggles ^= 1;
 				true
 			}
+			(KeybindAction::ToggleGameShare, true) => {
+				state.pending_toggles |= 4;
+				true
+			}
 			(KeybindAction::ToggleDeafen, true) => {
 				state.pending_toggles ^= 2;
 				true

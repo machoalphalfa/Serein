@@ -34,3 +34,23 @@ pub fn set_native_title_bar(
 	}
 	Ok(())
 }
+
+/// The window in front, unless it belongs to this process.
+#[cfg(target_os = "windows")]
+#[allow(unsafe_code)]
+pub fn foreground_window() -> Option<u64> {
+	use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
+	// SAFETY: both calls only read window state; `process` outlives the second one.
+	let (window, process) = unsafe {
+		let window = GetForegroundWindow();
+		let mut process = 0;
+		GetWindowThreadProcessId(window, Some(&mut process));
+		(window, process)
+	};
+	(!window.is_invalid() && process != std::process::id()).then_some(window.0 as usize as u64)
+}
+
+#[cfg(not(target_os = "windows"))]
+pub fn foreground_window() -> Option<u64> {
+	None
+}

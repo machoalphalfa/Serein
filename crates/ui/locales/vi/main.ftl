@@ -6422,6 +6422,7 @@ keybinds-action-code-block = Khối mã
 keybinds-action-push-to-mute = Nhấn để tắt micrô
 keybinds-action-toggle-mute = Bật hoặc tắt tiếng micrô
 keybinds-action-toggle-deafen = Bật hoặc tắt tiếng âm thanh và micrô
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Sao chép thông tin chẩn đoán
 keybinds-section-navigation-description = Di chuyển trong Serein mà không cần dùng chuột.
 keybinds-section-chat = Trò chuyện

@@ -6436,6 +6436,7 @@ keybinds-action-code-block = Bloco de código
 keybinds-action-push-to-mute = Pressionar para silenciar
 keybinds-action-toggle-mute = Alternar silêncio do microfone
 keybinds-action-toggle-deafen = Alternar silêncio do áudio e microfone
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Copiar dados de diagnóstico
 keybinds-section-navigation-description = Navegue pelo Serein sem usar o mouse.
 keybinds-section-chat = Chat

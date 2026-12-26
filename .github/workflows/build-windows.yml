@@ -1,0 +1,16 @@
+name: Build Windows exe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --locked --release -p serein
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serein-windows
+          path: target/release/serein.exe
+          if-no-files-found: error

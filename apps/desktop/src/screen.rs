@@ -435,9 +435,11 @@ impl Screen {
 						"Choose a screen or window".into()
 					};
 					self.source_scan = None;
+					ui.screen.finish_quick_share();
 				}
 				Ok(Err(error)) => {
 					self.discovery_failed(ui.screen.sharing, error);
+					ui.screen.finish_quick_share();
 					self.source_scan = None;
 				}
 				Err(mpsc::TryRecvError::Disconnected) => {

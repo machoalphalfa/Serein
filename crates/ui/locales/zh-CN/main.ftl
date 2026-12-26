@@ -6374,6 +6374,7 @@ keybinds-action-code-block = 代码块
 keybinds-action-push-to-mute = 按键静音
 keybinds-action-toggle-mute = 切换麦克风静音
 keybinds-action-toggle-deafen = 切换声音和麦克风静音
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = 复制诊断信息
 keybinds-section-navigation-description = 无需鼠标即可在 Serein 中导航。
 keybinds-section-chat = 聊天

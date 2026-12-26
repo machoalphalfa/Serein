@@ -34,6 +34,8 @@ struct ShareSelection {
 pub struct ScreenUi {
 	pub context: Option<(u64, Id, u64)>,
 	pub open: bool,
+	/// A hotkey share is waiting for the source list.
+	quick: Option<u64>,
 	pub sources: Vec<Source>,
 	pub selected: Option<SourceId>,
 	pub refresh_requested: bool,
@@ -66,6 +68,7 @@ impl Default for ScreenUi {
 		Self {
 			context: None,
 			open: false,
+			quick: None,
 			sources: Vec::new(),
 			selected: None,
 			refresh_requested: false,
@@ -144,6 +147,7 @@ impl ScreenUi {
 		}
 		self.context = Some((state.generation, call.channel, call.request));
 		self.open = true;
+		self.quick = None;
 		self.selected = None;
 		self.quality_for = None;
 		self.sources.clear();
@@ -181,6 +185,52 @@ impl ScreenUi {
 			self.status = "Looking for screens and windows…".into();
 		}
 	}
+	/// Hotkey: stops the running share, or asks for sources to share `window` without a dialog.
+	pub(crate) fn toggle_window(&mut self, state: &State, window: Option<u64>) {
+		let Some(call) = &state.voice.active else {
+			return;
+		};
+		if self.busy {
+			self.request = Some(Request::Stop);
+			return;
+		}
+		let Some(window) = window else {
+			return;
+		};
+		if self.restarting || self.open || state.demo {
+			return;
+		}
+		self.context = Some((state.generation, call.channel, call.request));
+		self.open = true;
+		self.quick = Some(window);
+		self.sources.clear();
+		self.selected = Some(SourceId::Window(window));
+		self.refresh_requested = true;
+	}
+
+	/// Starts a hotkey share once sources arrive. Never falls back to another source.
+	pub fn finish_quick_share(&mut self) {
+		let Some(window) = self.quick.take() else {
+			return;
+		};
+		self.open = false;
+		// The list may default to a display when the window is not capturable.
+		if self.selected != Some(SourceId::Window(window)) || self.selected_source().is_none() {
+			return;
+		}
+		self.align_quality();
+		self.audio = true;
+		let Some(settings) = self.settings() else {
+			return;
+		};
+		self.started = self.selected_source().map(|source| LiveShare {
+			title: Some(source.name.clone()),
+			height: settings.height,
+			fps: settings.fps,
+		});
+		self.request = Some(Request::Start(settings));
+	}
+
 	fn selected_source(&self) -> Option<&Source> {
 		self.sources
 			.iter()
@@ -251,6 +301,7 @@ impl ScreenUi {
 			self.previous_selection = None;
 			self.preview = None;
 			self.open = false;
+			self.quick = None;
 			self.sources.clear();
 			self.selected = None;
 			self.quality_for = None;
@@ -263,7 +314,7 @@ impl ScreenUi {
 			self.finish_settings_change(None);
 			self.open = false;
 		}
-		if !self.open {
+		if !self.open || self.quick.is_some() {
 			return;
 		}
 		if let Some(previous) = self.previous_selection {

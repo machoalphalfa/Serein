@@ -6346,6 +6346,7 @@ keybinds-action-code-block = コードブロック
 keybinds-action-push-to-mute = 押してミュート
 keybinds-action-toggle-mute = マイクのミュートを切り替える
 keybinds-action-toggle-deafen = 音声とマイクのミュートを切り替える
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = 診断情報をコピー
 keybinds-section-navigation-description = マウスを使わずに Serein 内を移動できます。
 keybinds-section-chat = チャット

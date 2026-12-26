@@ -6444,6 +6444,7 @@ keybinds-action-code-block = Bloc de code
 keybinds-action-push-to-mute = Appuyer pour couper le micro
 keybinds-action-toggle-mute = Activer ou désactiver le micro
 keybinds-action-toggle-deafen = Activer ou désactiver le son et le micro
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Copier les données de diagnostic
 keybinds-section-navigation-description = Déplacez-vous dans Serein sans utiliser la souris.
 keybinds-section-chat = Chat

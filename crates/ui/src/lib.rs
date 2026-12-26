@@ -1192,6 +1192,11 @@ impl MessagingUi {
 		})
 	}
 
+	/// Starts or stops sharing `window` from the global hotkey.
+	pub fn toggle_game_share(&mut self, state: &State, window: Option<u64>) {
+		self.screen.toggle_window(state, window);
+	}
+
 	/// Pending profile picture selection: (generation, own user, editor revision).
 	pub fn take_profile_picture_request(&mut self) -> Option<(u64, Id, u64)> {
 		self.settings.editor.avatar_request.take()

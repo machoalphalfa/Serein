@@ -6481,6 +6481,7 @@ keybinds-action-code-block = Blok kódu
 keybinds-action-push-to-mute = Stisknutím ztlumit
 keybinds-action-toggle-mute = Přepnout ztlumení mikrofonu
 keybinds-action-toggle-deafen = Přepnout ztlumení zvuku a mikrofonu
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Zkopírovat diagnostické údaje
 keybinds-section-navigation-description = Pohybujte se v Serein bez myši.
 keybinds-section-chat = Chat

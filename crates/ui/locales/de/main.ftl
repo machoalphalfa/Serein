@@ -6434,6 +6434,7 @@ keybinds-action-code-block = Codeblock
 keybinds-action-push-to-mute = Zum Stummschalten drücken
 keybinds-action-toggle-mute = Mikrofonstummschaltung umschalten
 keybinds-action-toggle-deafen = Ton und Mikrofon stummschalten oder aktivieren
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Diagnosedaten kopieren
 keybinds-section-navigation-description = Navigiere in Serein ohne Maus.
 keybinds-section-chat = Chat

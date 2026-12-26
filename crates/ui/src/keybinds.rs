@@ -45,6 +45,7 @@ fn localized_action(action: KeybindAction) -> String {
 		KeybindAction::ToggleMute => "keybinds-action-toggle-mute",
 		KeybindAction::ToggleDeafen => "keybinds-action-toggle-deafen",
 		KeybindAction::CopyIssueDiagnostics => "keybinds-action-copy-issue-diagnostics",
+		KeybindAction::ToggleGameShare => "keybinds-action-share-game",
 	})
 }
 
@@ -107,6 +108,7 @@ const VOICE: &[KeybindAction] = &[
 	KeybindAction::ToggleDeafen,
 	KeybindAction::PushToTalk,
 	KeybindAction::PushToMute,
+	KeybindAction::ToggleGameShare,
 ];
 
 pub(super) fn show(
@@ -1292,6 +1294,7 @@ mod tests {
 						KeybindAction::ToggleDeafen => "keybinds-action-toggle-deafen",
 						KeybindAction::CopyIssueDiagnostics =>
 							"keybinds-action-copy-issue-diagnostics",
+						KeybindAction::ToggleGameShare => "keybinds-action-share-game",
 					},
 					&[],
 				)

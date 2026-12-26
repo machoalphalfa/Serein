@@ -6510,6 +6510,7 @@ keybinds-action-code-block = Code Block
 keybinds-action-push-to-mute = Push to Mute
 keybinds-action-toggle-mute = Toggle Mute
 keybinds-action-toggle-deafen = Toggle Deafen
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Copy Issue Diagnostics
 keybinds-section-navigation-description = Move around Serein without reaching for the mouse.
 keybinds-section-chat = Chat

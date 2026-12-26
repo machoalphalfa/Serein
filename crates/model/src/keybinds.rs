@@ -108,10 +108,11 @@ pub enum KeybindAction {
 	ToggleMute,
 	ToggleDeafen,
 	CopyIssueDiagnostics,
+	ToggleGameShare,
 }
 
 impl KeybindAction {
-	pub const ALL: [Self; 33] = [
+	pub const ALL: [Self; 34] = [
 		Self::ShowShortcuts,
 		Self::OpenSettings,
 		Self::SwitchConversation,
@@ -145,6 +146,7 @@ impl KeybindAction {
 		Self::ToggleMute,
 		Self::ToggleDeafen,
 		Self::CopyIssueDiagnostics,
+		Self::ToggleGameShare,
 	];
 
 	pub const fn label(self) -> &'static str {
@@ -182,6 +184,7 @@ impl KeybindAction {
 			Self::ToggleMute => "Toggle Mute",
 			Self::ToggleDeafen => "Toggle Deafen",
 			Self::CopyIssueDiagnostics => "Copy Issue Diagnostics",
+			Self::ToggleGameShare => "Share Current Game",
 		}
 	}
 
@@ -194,13 +197,18 @@ impl KeybindAction {
 				| Self::CopyIssueDiagnostics
 				| Self::OpenEmojiPicker
 				| Self::ToggleServerList
+				| Self::ToggleGameShare
 		)
 	}
 
 	pub const fn is_global(self) -> bool {
 		matches!(
 			self,
-			Self::PushToTalk | Self::PushToMute | Self::ToggleMute | Self::ToggleDeafen
+			Self::PushToTalk
+				| Self::PushToMute
+				| Self::ToggleMute
+				| Self::ToggleDeafen
+				| Self::ToggleGameShare
 		)
 	}
 }
@@ -251,6 +259,8 @@ pub struct Keybinds {
 	pub toggle_deafen: KeyChord,
 	/// Unassigned by default; the empty key is valid only for optional actions.
 	pub copy_issue_diagnostics: KeyChord,
+	/// Unassigned by default: starts or stops sharing the window in front.
+	pub toggle_game_share: KeyChord,
 	/// How long push-to-talk keeps transmitting after its key is released, so the end of a
 	/// word is not cut off. Clamped to [`MAX_PUSH_TO_TALK_RELEASE_MS`] where it is used.
 	pub push_to_talk_release_ms: u16,
@@ -362,6 +372,7 @@ impl Default for Keybinds {
 			toggle_mute: KeyChord::new(DEFAULT_TOGGLE_MUTE.0, DEFAULT_TOGGLE_MUTE.1),
 			toggle_deafen: KeyChord::new(DEFAULT_TOGGLE_DEAFEN.0, DEFAULT_TOGGLE_DEAFEN.1),
 			copy_issue_diagnostics: KeyChord::new("", 0),
+			toggle_game_share: KeyChord::new("", 0),
 			push_to_talk_release_ms: DEFAULT_PUSH_TO_TALK_RELEASE_MS,
 			custom: Vec::new(),
 		}
@@ -443,6 +454,7 @@ impl Keybinds {
 			KeybindAction::ToggleMute => &self.toggle_mute,
 			KeybindAction::ToggleDeafen => &self.toggle_deafen,
 			KeybindAction::CopyIssueDiagnostics => &self.copy_issue_diagnostics,
+			KeybindAction::ToggleGameShare => &self.toggle_game_share,
 		}
 	}
 
@@ -481,6 +493,7 @@ impl Keybinds {
 			KeybindAction::ToggleMute => &mut self.toggle_mute,
 			KeybindAction::ToggleDeafen => &mut self.toggle_deafen,
 			KeybindAction::CopyIssueDiagnostics => &mut self.copy_issue_diagnostics,
+			KeybindAction::ToggleGameShare => &mut self.toggle_game_share,
 		}
 	}
 

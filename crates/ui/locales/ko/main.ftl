@@ -6386,6 +6386,7 @@ keybinds-action-code-block = 코드 블록
 keybinds-action-push-to-mute = 누르고 음소거
 keybinds-action-toggle-mute = 마이크 음소거 전환
 keybinds-action-toggle-deafen = 소리 및 마이크 음소거 전환
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = 진단 정보 복사
 keybinds-section-navigation-description = 마우스를 사용하지 않고 Serein을 탐색합니다.
 keybinds-section-chat = 채팅

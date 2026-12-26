@@ -6508,6 +6508,7 @@ keybinds-action-code-block = Блок кода
 keybinds-action-push-to-mute = Нажатие для отключения микрофона
 keybinds-action-toggle-mute = Переключить отключение микрофона
 keybinds-action-toggle-deafen = Переключить отключение звука и микрофона
+keybinds-action-share-game = Share or stop sharing current game
 keybinds-action-copy-issue-diagnostics = Копировать диагностические данные
 keybinds-section-navigation-description = Перемещайтесь по Serein без мыши.
 keybinds-section-chat = Чат
